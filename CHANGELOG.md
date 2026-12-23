@@ -4,6 +4,12 @@ All notable changes to the jContent Slider module are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- The UI extension is built with Vite and `@jahia/vite-federation-plugin` instead of webpack, and needs app-shell 4.1 or later (`jahia-depends`), so Jahia 8.2.2.0 or later.
+- React 18 (provided by the app-shell) instead of React 16.
+- The Material-UI `Slider`, which app-shell 4 no longer provides, is replaced by a native range input (same 0–100 range, step 1, string `onChange`, disabled when read-only) with the current value shown next to it in Moonstone `Typography`.
+- Unit tests run with Vitest instead of Jest.
+
 ### Fixed
 - `SliderField` no longer passes `readOnly` to the Material-UI `Slider` (not a valid prop) — a read-only field is now correctly `disabled`.
 - The slider value is passed to Material-UI as a number (it arrived as a string), while the Content Editor `onChange` contract still stores a string.

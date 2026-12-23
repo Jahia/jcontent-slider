@@ -10,3 +10,9 @@ node
 node_modules
 yarn-error.log
 src/main/resources/javascript/
+
+# Yarn 4
+/.yarn/install-state.gz
+
+# Vite federation plugin temporary files
+.__*

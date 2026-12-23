@@ -1,4 +1,5 @@
 import React from 'react';
+import {vi} from 'vitest';
 import {render, screen, fireEvent} from '@testing-library/react';
 import SliderField from './SliderField';
 
@@ -9,11 +10,10 @@ const buildField = (overrides = {}) => ({
     ...overrides
 });
 
-// In @material-ui/core v4 the element carrying role="slider" is the thumb
-// <span>: it holds aria-valuenow / aria-label, and the disabled state is
-// expressed via the Mui-disabled class (not a real disabled attribute). The
-// slider is keyboard-driven, so a value change is simulated with arrow keys on
-// the thumb rather than a change event on the hidden value input.
+// The element carrying role="slider" is a native <input type="range">: it holds
+// the value and aria-label, and the disabled state is its disabled attribute.
+// jsdom does not move a range input on arrow keys, so a value change is
+// simulated with a change event, as the browser fires it after a key press.
 
 describe('SliderField', () => {
     it('renders a slider with the accessible name from field.displayName', () => {
@@ -54,7 +54,7 @@ describe('SliderField', () => {
             />
         );
 
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '73');
+        expect(screen.getByRole('slider')).toHaveValue('73');
     });
 
     it('defaults to 0 when value is empty', () => {
@@ -67,7 +67,7 @@ describe('SliderField', () => {
             />
         );
 
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '0');
+        expect(screen.getByRole('slider')).toHaveValue('0');
     });
 
     it('defaults to 0 when value is a non-numeric string', () => {
@@ -80,7 +80,7 @@ describe('SliderField', () => {
             />
         );
 
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '0');
+        expect(screen.getByRole('slider')).toHaveValue('0');
     });
 
     it('defaults to 0 when value is omitted (undefined)', () => {
@@ -92,11 +92,11 @@ describe('SliderField', () => {
             />
         );
 
-        expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '0');
+        expect(screen.getByRole('slider')).toHaveValue('0');
     });
 
     it('calls onChange with a STRING when the slider value changes', () => {
-        const onChange = jest.fn();
+        const onChange = vi.fn();
         render(
             <SliderField
                 id="myField"
@@ -106,10 +106,10 @@ describe('SliderField', () => {
             />
         );
 
-        // ArrowRight on the focused thumb increments the value by the step (1).
+        // ArrowRight on the focused slider increments the value by the step (1).
         const slider = screen.getByRole('slider');
         slider.focus();
-        fireEvent.keyDown(slider, {key: 'ArrowRight', code: 'ArrowRight'});
+        fireEvent.change(slider, {target: {value: '41'}});
 
         expect(onChange).toHaveBeenCalled();
         const arg = onChange.mock.calls[0][0];
@@ -118,7 +118,7 @@ describe('SliderField', () => {
     });
 
     it('disables the slider when field.readOnly is true', () => {
-        const {container} = render(
+        render(
             <SliderField
                 id="myField"
                 field={buildField({readOnly: true})}
@@ -127,15 +127,13 @@ describe('SliderField', () => {
             />
         );
 
-        // MUI v4 expresses the disabled state via the Mui-disabled class on the
-        // root and thumb, and — crucially for keyboard users — removes the thumb
-        // from the tab order (no tabindex="0"), so it cannot be focused or edited.
+        // A disabled native input is removed from the tab order (and has no
+        // tabindex="0"), so it cannot be focused or edited by keyboard users.
         // This is the real mechanism that makes a read-only field non-interactive;
-        // an event-level fireEvent.keyDown bypasses focusability and is therefore
+        // an event-level fireEvent bypasses focusability and is therefore
         // not a faithful proxy for "the user cannot change it".
         const slider = screen.getByRole('slider');
-        expect(slider).toHaveClass('Mui-disabled');
+        expect(slider).toBeDisabled();
         expect(slider).not.toHaveAttribute('tabindex', '0');
-        expect(container.querySelector('.MuiSlider-root')).toHaveClass('Mui-disabled');
     });
 });
