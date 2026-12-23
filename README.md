@@ -77,5 +77,5 @@ contract does not currently expose to selector-type components. See `CHANGELOG.m
 
 ## Compatibility
 
-Built against the `org.jahia.modules:jahia-modules` 8.2.2.0 parent: requires Jahia 8.2.2.0 or later
+Built against the `org.jahia.modules:jahia-modules` 8.2.3.11 parent: requires Jahia 8.2.3.11 or later
 and app-shell 4.1 or later, which loads the Vite-built UI extension.
