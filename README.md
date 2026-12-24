@@ -1,8 +1,8 @@
 # jContent - Slider
 
 A Jahia module that adds a **slider** input to the Content Editor. It registers a
-custom Content Editor `selectorType` named `Slider` (a Material-UI slider rendered
-in React) and ships a sample content type, `jnt:sliderField`, that uses it.
+custom Content Editor `selectorType` named `Slider` (a native range input with
+Moonstone typography, rendered in React) and ships a sample content type, `jnt:sliderField`, that uses it.
 
 ## What it provides
 
@@ -15,7 +15,7 @@ in React) and ships a sample content type, `jnt:sliderField`, that uses it.
 
 ## Range and behaviour
 
-The slider uses the Material-UI defaults: **range 0–100, step 1**, which suit the
+The slider uses a **range of 0–100, step 1**, which suit the
 shipped `percent` (percentage) property. The component:
 
 - reads the stored value as a string and coerces it with `parseFloat`; empty,
@@ -25,8 +25,8 @@ shipped `percent` (percentage) property. The component:
   tab order;
 - derives its accessible name from the field label (`displayName`, falling back to
   the field `name`);
-- shows the current value on interaction (`valueLabelDisplay="auto"`) and draws a
-  high-contrast focus ring on the thumb.
+- shows the current value next to the slider and draws a high-contrast focus ring
+  on the slider.
 
 > The range/step are not yet configurable per field. The selector is currently
 > intended for percentage-style 0–100 values; a configurable range via
@@ -55,15 +55,15 @@ Requires JDK 17 and Maven; the frontend toolchain (Node + Yarn) is provisioned b
 the build.
 
 ```bash
-# Full build (Java + webpack bundle + OSGi packaging)
+# Full build (Java + Vite bundle + OSGi packaging)
 mvn clean install
 
 # Frontend lint and tests (run from the module root)
 yarn lint
-yarn test          # Jest + @testing-library/react, with coverage (lcov for SonarQube)
+yarn test          # Vitest + @testing-library/react, with coverage (lcov for SonarQube)
 ```
 
-JavaScript coverage is enforced at 80% (`jest.config.js`); framework bootstrap and
+JavaScript coverage is enforced at 80% (`vite.config.ts`); framework bootstrap and
 registration entrypoints are excluded from the coverage set as they are validated by
 the build rather than by unit tests.
 
@@ -77,4 +77,5 @@ contract does not currently expose to selector-type components. See `CHANGELOG.m
 
 ## Compatibility
 
-Built against the `org.jahia.modules:jahia-modules` 8.2.1.0 parent (Jahia 8.2.x).
+Built against the `org.jahia.modules:jahia-modules` 8.2.3.11 parent: requires Jahia 8.2.3.11 or later
+and app-shell 4.1 or later, which loads the Vite-built UI extension.

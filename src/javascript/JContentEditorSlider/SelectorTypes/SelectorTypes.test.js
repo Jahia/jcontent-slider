@@ -1,9 +1,10 @@
+import {vi} from 'vitest';
 import {registerSelectorTypes} from './SelectorTypes';
 import SliderField from './Slider';
 
 describe('registerSelectorTypes', () => {
     it('registers the Slider selectorType with the SliderField component', () => {
-        const registry = {add: jest.fn()};
+        const registry = {add: vi.fn()};
 
         registerSelectorTypes(registry);
 

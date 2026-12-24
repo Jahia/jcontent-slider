@@ -1,21 +1,17 @@
 {
     "name": "@jahia/jcontent-slider",
     "version": "1.0.0",
+    "type": "module",
     "scripts": {
-        "build": "yarn webpack",
-        "webpack": "node --max_old_space_size=2048 ./node_modules/webpack/bin/webpack.js",
-        "build:analyze": "yarn build --analyze",
-        "build:production": "yarn build --mode=production",
-        "build:production-analyze": "yarn build:production --analyze",
-        "watch": "yarn webpack --watch",
+        "build": "vite build",
+        "watch": "vite build --watch",
         "lint": "eslint --ext js,jsx src",
         "lint:fix": "eslint --ext js,jsx src --fix",
-        "test": "jest --coverage",
+        "test": "vitest run --coverage",
         "clean": "rimraf *.log src/main/resources/javascript/apps",
         "clean:all": "yarn clean && rimraf node_modules node"
     },
     "description": "jContent - Slider",
-    "main": "index.js",
     "repository": "git@github.com:Jahia/jcontent-slider.git",
     "author": "Jahia Core Team <core@jahia.com>",
     "license": "SEE LICENSE IN LICENSE.txt FILE",
@@ -27,46 +23,33 @@
             "jahia": "configs/contentEditorSlider.jsp"
         }
     },
+    "peerDependencies": {
+        "@jahia/ui-extender": "^2.0.0",
+        "react": "^18.3.1 || ^19.0.0",
+        "react-dom": "^18.3.1 || ^19.0.0"
+    },
     "dependencies": {
-        "@jahia/ui-extender": "^1.1.1",
-        "@material-ui/core": "^4.12.4",
-        "prop-types": "^15.6.2",
-        "react": "^16.13.1",
-        "react-dom": "^16.13.1"
+        "@jahia/moonstone": "^2.21.1"
     },
     "devDependencies": {
-        "@babel/compat-data": "^7.28.0",
-        "@babel/core": "^7.28.0",
-        "@babel/plugin-syntax-dynamic-import": "^7.8.3",
-        "@babel/plugin-transform-runtime": "^7.28.0",
-        "@babel/polyfill": "^7.12.1",
-        "@babel/preset-env": "^7.28.0",
-        "@babel/preset-react": "^7.27.1",
-        "@cyclonedx/webpack-plugin": "^5.3.3",
         "@jahia/eslint-config": "^1.1.0",
+        "@jahia/ui-extender": "2.0.0",
+        "@jahia/vite-federation-plugin": "^0.2.1",
         "@testing-library/dom": "^10.4.1",
         "@testing-library/jest-dom": "~7.0.1",
-        "@testing-library/react": "^12.1.5",
-        "babel-jest": "^30.0.0",
-        "babel-loader": "^10.0.0",
-        "babel-plugin-lodash": "^3.3.4",
-        "case-sensitive-paths-webpack-plugin": "^2.4.0",
-        "clean-webpack-plugin": "^4.0.0",
-        "copy-webpack-plugin": "^14.0.0",
-        "css-loader": "^7.1.2",
+        "@testing-library/react": "^16.3.3",
+        "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^6.8.0",
         "eslint-plugin-jest": "^23.3.0",
         "eslint-plugin-react": "^7.17.0",
         "eslint-plugin-react-hooks": "^7.1.1",
-        "file-loader": "^6.2.0",
-        "jest": "^30.5.1",
-        "jest-environment-jsdom": "^30.0.0",
-        "redux-mock-store": "^1.5.5",
-        "sass-loader": "^17.1.0",
-        "style-loader": "^4.0.0",
-        "webpack": "^5.100.2",
-        "webpack-bundle-analyzer": "^5.4.1",
-        "webpack-cli": "^7.3.1"
+        "jsdom": "^26.1.0",
+        "prop-types": "^15.6.2",
+        "react": "18.3.1",
+        "react-dom": "18.3.1",
+        "rollup-plugin-sbom": "^5.0.4",
+        "vite": "^8.4.5",
+        "vitest": "^5.1.2"
     },
     "resolutions": {
         "internal-slot": "^1.1.0",
@@ -75,16 +58,7 @@
         "wrap-ansi": "^7.0.0",
         "flatted": "^3.4.2",
         "tmp": "^0.2.6",
-        "test-exclude/glob": "^14.0.3",
-        "**/test-exclude/glob": "^14.0.3",
-        "jest-config/glob": "^14.0.3",
-        "**/jest-config/glob": "^14.0.3",
-        "jest-runtime/glob": "^14.0.3",
-        "**/jest-runtime/glob": "^14.0.3",
-        "@jest/reporters/glob": "^14.0.3",
-        "**/@jest/reporters/glob": "^14.0.3",
-        "test-exclude/minimatch": "^11.0.1",
-        "**/test-exclude/minimatch": "^11.0.1",
         "node-gyp": "^12.4.0"
-    }
+    },
+    "packageManager": "yarn@4.19.0"
 }
