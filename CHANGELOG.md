@@ -11,6 +11,7 @@ All notable changes to the jContent Slider module are documented in this file.
 - Unit tests run with Vitest instead of Jest.
 
 ### Fixed
+- The module no longer declares an app script that it does not contain, so the app-shell no longer logs `declared configs/contentEditorSlider.jsp has entry point but file is not found`.
 - `SliderField` no longer passes `readOnly` to the Material-UI `Slider` (not a valid prop) — a read-only field is now correctly `disabled`.
 - The slider value is passed to Material-UI as a number (it arrived as a string), while the Content Editor `onChange` contract still stores a string.
 - Removed a dead `valueText` state hook that was always empty.
